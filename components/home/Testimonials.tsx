@@ -7,17 +7,20 @@ import { ArrowLeftIcon, ArrowRightIcon } from "./arrows";
 import { ArrowUpRight, Google, Star } from "@/components/ui/Icons";
 import { clinic } from "@/lib/site";
 
-/**
- * DEMO PLACEHOLDERS — these are NOT real reviews.
- * Replace with authentic, patient-approved reviews (or a live Google reviews feed) before launch.
- */
-const demoReviews = [
-  { topic: "Root canal treatment", text: "Placeholder text: an approved patient review describing their root canal experience will appear here." },
-  { topic: "Child's first visit", text: "Placeholder text: an approved review from a parent about their child's dental visit will appear here." },
-  { topic: "Teeth cleaning", text: "Placeholder text: an approved review about a cleaning and check-up appointment will appear here." },
-  { topic: "Smile designing", text: "Placeholder text: an approved review about a cosmetic or smile-design treatment will appear here." },
-  { topic: "Emergency visit", text: "Placeholder text: an approved review about urgent dental care will appear here." },
+/** Real Google reviews from the clinic's patients (shared by the clinic). */
+const reviews = [
+  { name: "Soham Parsekar", topic: "Dental fillings", text: "Had a great experience with Dr. Neha! I got fillings done for three of my teeth, and I'm very much satisfied with the treatment. She is professional, caring, and makes you feel comfortable throughout. Highly recommended! 😊" },
+  { name: "Deepak Sharma", topic: "Root canal treatment", text: "Excellent experience! Got my root canal done by Dr. Neha. Completely painless procedure. She is very humble, polite and explains everything so nicely. Highly recommended." },
+  { name: "nkush_aswal", topic: "Teeth cleaning", text: "I visited the clinic for teeth cleaning and I'm extremely satisfied with the treatment. Madam is very knowledgeable and patient. She explained the reason for tartar buildup and guided me properly for oral hygiene. The cleaning procedure was thorough yet comfortable. The staff was cooperative and the clinic environment was hygienic. I truly appreciate the care and professionalism." },
+  { name: "Shanta Mohapatra", topic: "Kids' dental care", text: "Dr. Neha was very patient while treating my kid's dental cavities. The treatment was smooth for my 5 year old kid. She was very friendly during the whole procedure." },
+  { name: "Born For Maths", topic: "Front tooth build-up", text: "I got my front tooth build-up done by Dr. Neha. Now I can smile again without hesitation 😄😄😄 I love the treatment and her behaviour too. Recommended for all kinds of dental problems." },
+  { name: "Shrebalajitravels", topic: "Painless treatment", text: "Best dental clinic in Najafgarh and Bahadurgarh area. Best for dental implants and all dental problems. Must visit. Thank you Dr. Neha ma'am for my painless treatment." },
 ];
+
+function initials(name: string) {
+  const parts = name.replace(/[^A-Za-z ]/g, " ").trim().split(/\s+/);
+  return ((parts[0]?.[0] ?? "") + (parts[1]?.[0] ?? "")).toUpperCase();
+}
 
 export function Testimonials() {
   const reduce = useReducedMotion();
@@ -73,9 +76,7 @@ export function Testimonials() {
         </div>
 
         <div className="mt-6 flex items-center justify-between gap-4">
-          <p className="inline-flex items-center gap-2 rounded-full bg-sun px-3 py-1 text-[11px] font-bold uppercase tracking-[0.15em] text-black">
-            Demo placeholders · awaiting approved patient reviews
-          </p>
+          <p className="text-[14px] font-semibold text-black/60">What our happy patients say</p>
           <div className="flex gap-2">
             <button type="button" onClick={() => go(-1)} aria-label="Previous reviews" className="flex h-12 w-12 items-center justify-center rounded-full border border-black/15 transition-colors hover:bg-black hover:text-white">
               <ArrowLeftIcon />
@@ -96,25 +97,24 @@ export function Testimonials() {
           dragElastic={0.08}
           style={{ x }}
         >
-          {demoReviews.map((r, i) => (
+          {reviews.map((r, i) => (
             <motion.article
-              key={r.topic}
+              key={r.name}
               initial={reduce ? false : { opacity: 0, y: 40 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.3 }}
               transition={{ duration: 0.8, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] }}
               className="relative flex w-[82vw] max-w-[380px] shrink-0 select-none flex-col rounded-[28px] border border-black/10 bg-white p-7 shadow-[var(--shadow-soft)] sm:w-[380px]"
             >
-              <span className="absolute right-6 top-6 rounded-full border border-black/15 px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.18em] text-black/60">Demo</span>
-              <div className="flex gap-0.5 text-brand" aria-hidden="true">
+              <div className="flex gap-0.5 text-brand" role="img" aria-label="Rated 5 out of 5 stars">
                 {Array.from({ length: 5 }).map((_, k) => <Star key={k} className="h-5 w-5" />)}
               </div>
               <svg viewBox="0 0 32 24" className="mt-6 h-6 w-8 text-brand" aria-hidden="true"><path fill="currentColor" d="M0 24V14C0 6 4 1 12 0l1 4c-4 1-6 4-6 8h5v12H0Zm19 0V14c0-8 4-13 12-14l1 4c-4 1-6 4-6 8h5v12H19Z" /></svg>
               <p className="mt-4 flex-1 text-[17px] leading-relaxed text-black/75">{r.text}</p>
               <div className="mt-8 flex items-center gap-3 border-t border-black/10 pt-5">
-                <span className="flex h-11 w-11 items-center justify-center rounded-full bg-brand-50 font-display text-sm font-bold">P{i + 1}</span>
+                <span className="flex h-11 w-11 items-center justify-center rounded-full bg-brand-50 font-display text-sm font-bold">{initials(r.name)}</span>
                 <div>
-                  <p className="font-display text-[15px] font-bold">Patient name</p>
+                  <p className="font-display text-[15px] font-bold">{r.name}</p>
                   <p className="text-[13px] text-black/60">{r.topic}</p>
                 </div>
               </div>

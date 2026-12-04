@@ -48,7 +48,7 @@ Requires Node 20+.
 
 1. **Live domain**: `SITE_URL` in `lib/site.ts` (used for canonical URLs, sitemap and schema).
 2. **Verified Google review link**: `clinic.googleReviews` in `lib/site.ts` currently points to a Google Maps search.
-3. **Real patient testimonials**: `components/home/Testimonials.tsx` shows clearly labelled DEMO cards. Replace them with approved reviews.
+3. **Real patient testimonials**: done. `components/home/Testimonials.tsx` shows real Google reviews shared by the clinic.
 4. **Photograph of Dr. Neha Deswal**: `PortraitPlaceholder` is used on Home and About.
 5. **Clinic photographs** (reception, treatment room, sterilisation area, equipment): `PhotoSlot` on About.
 6. **Official logo file**: the current mark is a recreation of "tooth + stethoscope". Swap in the vector from the visiting card.
