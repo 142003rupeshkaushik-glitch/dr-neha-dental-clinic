@@ -1,4 +1,30 @@
+import Image from "next/image";
 import { TOOTH } from "@/components/ui/ServiceIcon";
+
+/** Real photograph of Dr. Neha Deswal (supplied by the clinic). */
+export function DoctorPortrait({ className = "" }: { className?: string }) {
+  return (
+    <div className={`relative overflow-hidden bg-brand ${className}`}>
+      <Image
+        src="/images/dr-neha-deswal.jpg"
+        alt="Dr. Neha Deswal, Dental Surgeon & Aesthetic Consultant"
+        fill
+        priority
+        sizes="(min-width: 1024px) 40vw, 100vw"
+        className="object-cover object-top"
+      />
+    </div>
+  );
+}
+
+/** Real clinic photograph (supplied by the clinic). */
+export function ClinicPhoto({ src, alt, className = "" }: { src: string; alt: string; className?: string }) {
+  return (
+    <div className={`relative overflow-hidden bg-brand-50 ${className}`}>
+      <Image src={src} alt={alt} fill sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="object-cover" />
+    </div>
+  );
+}
 
 /**
  * Elegant stand-in until the clinic supplies a real photograph.

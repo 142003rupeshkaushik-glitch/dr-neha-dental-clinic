@@ -5,7 +5,7 @@ import { useRef } from "react";
 import { Button } from "@/components/ui/Button";
 import { ArrowUpRight, Star } from "@/components/ui/Icons";
 import { Eyebrow, Reveal, SplitHeading, Stagger, StaggerItem } from "@/components/ui/Reveal";
-import { PortraitPlaceholder } from "@/components/ui/PortraitPlaceholder";
+import { DoctorPortrait } from "@/components/ui/PortraitPlaceholder";
 import { clinic } from "@/lib/site";
 
 const pillars = [
@@ -34,7 +34,7 @@ export function AboutDoctor() {
       <div className="container-x grid gap-14 lg:grid-cols-12 lg:gap-10">
         <div className="relative lg:col-span-5">
           <motion.div style={{ y: reduce ? 0 : y }} className="relative">
-            <PortraitPlaceholder className="aspect-[4/5] w-full rounded-[28px]" />
+            <DoctorPortrait className="aspect-[4/5] w-full rounded-[28px]" />
           </motion.div>
           <motion.div
             style={{ y: reduce ? 0 : y2 }}

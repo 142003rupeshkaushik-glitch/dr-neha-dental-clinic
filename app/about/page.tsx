@@ -3,7 +3,7 @@ import { PageHero } from "@/components/ui/PageHero";
 import { Button } from "@/components/ui/Button";
 import { ArrowUpRight, Star, WhatsApp } from "@/components/ui/Icons";
 import { Eyebrow, Reveal, SplitHeading, Stagger, StaggerItem } from "@/components/ui/Reveal";
-import { PortraitPlaceholder, PhotoSlot } from "@/components/ui/PortraitPlaceholder";
+import { DoctorPortrait, ClinicPhoto } from "@/components/ui/PortraitPlaceholder";
 import { ServiceIcon, type IconName } from "@/components/ui/ServiceIcon";
 import { AppointmentCTA } from "@/components/home/AppointmentCTA";
 import { clinic, waLink } from "@/lib/site";
@@ -63,7 +63,7 @@ export default function AboutPage() {
       <section id="dr-neha" className="relative scroll-mt-24 py-20 lg:py-28" aria-labelledby="dr-title" data-companion="Book a check-up every six months, or as often as your dentist advises." data-companion-side="left">
         <div className="container-x grid gap-14 lg:grid-cols-12">
           <Reveal className="lg:col-span-5">
-            <PortraitPlaceholder className="aspect-[4/5] w-full rounded-[28px] lg:sticky lg:top-28" />
+            <DoctorPortrait className="aspect-[4/5] w-full rounded-[28px] lg:sticky lg:top-28" />
           </Reveal>
           <div className="lg:col-span-6 lg:col-start-7">
             <Eyebrow index="01">Our doctor</Eyebrow>
@@ -169,14 +169,13 @@ export default function AboutPage() {
               <SplitHeading id="gallery-title" text="A calm, clean space to care for your smile." className="display-md mt-5 max-w-[22ch]" />
             </div>
             <p className="max-w-sm text-[14px] text-black/60">
-              These frames are reserved for the clinic&apos;s own photographs: reception, treatment room, sterilisation area and equipment.
+              A modern, hygienic set-up with comfortable treatment chairs, where Dr. Neha personally takes care of every patient.
             </p>
           </div>
-          <Stagger className="mt-12 grid auto-rows-[220px] gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:auto-rows-[260px]">
-            <StaggerItem className="sm:col-span-2 lg:row-span-2"><PhotoSlot label="Reception & waiting area" className="h-full rounded-[24px]" /></StaggerItem>
-            <StaggerItem><PhotoSlot label="Treatment room" className="h-full rounded-[24px]" tone="dark" /></StaggerItem>
-            <StaggerItem><PhotoSlot label="Sterilisation area" className="h-full rounded-[24px]" tone="blue" /></StaggerItem>
-            <StaggerItem className="sm:col-span-2"><PhotoSlot label="Dental equipment" className="h-full rounded-[24px]" /></StaggerItem>
+          <Stagger className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <StaggerItem><ClinicPhoto src="/images/clinic-treatment-room.jpg" alt="Treatment room with dental chair at Dental Clinic by Dr. Neha Deswal" className="aspect-[4/5] rounded-[24px]" /></StaggerItem>
+            <StaggerItem><ClinicPhoto src="/images/clinic-consultation-room.jpg" alt="Consultation desk and dental chair at the clinic" className="aspect-[4/5] rounded-[24px]" /></StaggerItem>
+            <StaggerItem><ClinicPhoto src="/images/dr-neha-treating-patient.jpg" alt="Dr. Neha Deswal examining a patient" className="aspect-[4/5] rounded-[24px]" /></StaggerItem>
           </Stagger>
         </div>
       </section>
